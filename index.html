@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klausurtrainer: Steuerliche Nebenleistungen (§ 3 AO)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Akademie-Design: Hell & Dunkel)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #334155;
+      --bg-hover: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --border-strong: #475569;
+
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-border: rgba(129, 140, 248, 0.4);
+
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-border: rgba(52, 211, 153, 0.4);
+
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --danger-border: rgba(251, 113, 133, 0.4);
+
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(251, 191, 36, 0.4);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==========================================================================
+       BASE & LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       CARDS & TYPOGRAPHY
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px 16px;
+      }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      margin: 0 0 20px;
+      font-size: 0.975rem;
+    }
+
+    /* ==========================================================================
+       BADGES
+       ========================================================================== */
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .badge-easy {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .badge-medium {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .badge-hard {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* ==========================================================================
+       START SCREEN CONTROLS
+       ========================================================================== */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--bg-surface);
+      text-align: left;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-subtle);
+    }
+
+    .mode-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mode-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .option-item select {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    /* ==========================================================================
+       QUIZ HUD & PROGRESS BAR
+       ========================================================================== */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .timer-pill {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.urgent {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    /* ==========================================================================
+       QUESTION CONTENT & SCENARIO BOXES
+       ========================================================================== */
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .scenario-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .instruction {
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+      font-size: 0.925rem;
+    }
+
+    .all-or-nothing-hint {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      margin-left: 6px;
+    }
+
+    /* ==========================================================================
+       MECHANIC 1: STANDARD OPTIONS (Negativ, All-Quantor, Zwillingsmatrix, Weil)
+       ========================================================================== */
+    .statements-box {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .statement-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+    }
+
+    .statement-label {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .weil-connector {
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--warning);
+      font-size: 0.9rem;
+      padding: 2px 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-border);
+      background: var(--bg-subtle);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .option-marker {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.checkbox-opt .option-marker {
+      border-radius: 6px;
+    }
+
+    .option-btn.selected .option-marker {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .option-btn.correct .option-marker {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .option-marker {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .quantor-highlight {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-bottom: 2px solid var(--warning);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       MECHANIC 2: TEXT-MINENFELD (Inline klickbare Segmente)
+       ========================================================================== */
+    .minefield-text {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .mine-segment {
+      display: inline;
+      padding: 3px 6px;
+      margin: 0 2px;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .mine-segment:hover:not(.locked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mine-segment.selected {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mine-segment.correct {
+      border: 2px solid var(--success);
+      background: var(--success-soft);
+    }
+
+    .mine-segment.wrong {
+      border: 2px solid var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .mine-tag {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: baseline;
+    }
+
+    /* ==========================================================================
+       MECHANIC 3: ANTWORT-RASTER (Desktop-Tabelle & Mobile-Karten)
+       ========================================================================== */
+    .matrix-desktop {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .matrix-desktop th,
+    .matrix-desktop td {
+      border: 1px solid var(--border-color);
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+
+    .matrix-desktop th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .matrix-desktop td:first-child {
+      text-align: left;
+      font-weight: 500;
+      width: 40%;
+    }
+
+    .matrix-radio-cell {
+      cursor: pointer;
+    }
+
+    .matrix-radio-cell:hover {
+      background: var(--bg-subtle);
+    }
+
+    .matrix-radio-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .matrix-radio-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: inset 0 0 0 4px var(--bg-surface);
+    }
+
+    .matrix-row-correct {
+      background: var(--success-soft);
+    }
+
+    .matrix-row-wrong {
+      background: var(--danger-soft);
+    }
+
+    .matrix-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .matrix-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--bg-surface);
+    }
+
+    .matrix-card-title {
+      font-weight: 600;
+      font-size: 0.925rem;
+      margin-bottom: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .matrix-desktop {
+        display: none;
+      }
+      .matrix-mobile {
+        display: flex;
+      }
+    }
+
+    /* ==========================================================================
+       MECHANIC 4: PROZESS-REIHENFOLGE (Drag & Drop + Touch Buttons)
+       ========================================================================== */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: grab;
+      transition: all 0.15s ease;
+    }
+
+    .order-item:active {
+      cursor: grabbing;
+    }
+
+    .order-item.dragging {
+      opacity: 0.5;
+      border-style: dashed;
+      border-color: var(--accent);
+    }
+
+    .order-item.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .order-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .order-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .order-text {
+      flex: 1;
+      font-size: 0.925rem;
+    }
+
+    .order-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .order-btn {
+      width: 34px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-btn:hover:not(:disabled) {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .order-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       FEEDBACK & EXPLANATION BOX
+       ========================================================================== */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .feedback-box.correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box.correct .feedback-title {
+      color: var(--success);
+    }
+
+    .feedback-box.wrong .feedback-title {
+      color: var(--danger);
+    }
+
+    .feedback-body {
+      font-size: 0.925rem;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       RESULTS & CHEAT SHEET
+       ========================================================================== */
+    .score-hero {
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .score-percent {
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .score-grade {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .breakdown-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--bg-surface);
+    }
+
+    .review-item.is-correct {
+      border-left: 4px solid var(--success);
+    }
+
+    .review-item.is-wrong {
+      border-left: 4px solid var(--danger);
+    }
+
+    details.cheatsheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 20px;
+    }
+
+    details.cheatsheet summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.cheatsheet summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .law-card {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+
+    .law-card strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top-Leiste -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon">§3</span>
+        <span>AO Klausurtrainer</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btn-home" title="Zum Startbildschirm">Start</button>
+        <button type="button" class="icon-btn" id="btn-theme" title="Hell-/Dunkelmodus umschalten">🌙 Dunkel</button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SCREEN 1: STARTBILDSCHIRM
+         ====================================================================== -->
+    <main id="screen-start">
+      <section class="card">
+        <h1>Klausurtrainer: Steuerliche Nebenleistungen (§ 3 AO)</h1>
+        <p class="subtitle">
+          Anspruchsvolles Prüfungstraining zur Abgrenzung von Steuern (§ 3 Abs. 1 AO), steuerlichen Nebenleistungen (§ 3 Abs. 4 AO), Haftungsansprüchen (§ 37 AO) und Verfahrensregeln (§§ 152, 233a, 238, 240 AO).
+        </p>
+
+        <div class="badge-group" aria-label="Enthaltene Klausur-Mechaniken">
+          <span class="badge badge-accent">Zwillingsmatrix</span>
+          <span class="badge badge-accent">Negativ-Falle</span>
+          <span class="badge badge-accent">All-Quantor-Falle</span>
+          <span class="badge badge-accent">„Weil“-Kausalfalle</span>
+          <span class="badge badge-accent">Antwort-Raster</span>
+          <span class="badge badge-accent">Prozess-Reihenfolge</span>
+          <span class="badge badge-accent">Mehrfachauswahl</span>
+          <span class="badge badge-accent">Text-Minenfeld</span>
+        </div>
+
+        <div class="mode-grid" role="radiogroup" aria-label="Modus wählen">
+          <button type="button" class="mode-card selected" id="mode-training" data-mode="training">
+            <div class="mode-title">
+              <span>Trainingsmodus</span>
+              <span class="badge badge-easy">Empfohlen</span>
+            </div>
+            <p class="mode-desc">Sofortige juristische Auswertung mit Paragrafen-Begründung nach jeder einzelnen Aufgabe.</p>
+          </button>
+
+          <button type="button" class="mode-card" id="mode-exam" data-mode="exam">
+            <div class="mode-title">
+              <span>Klausurmodus</span>
+              <span class="badge badge-hard">20 Min.</span>
+            </div>
+            <p class="mode-desc">Realistische Prüfungssimulation mit Countdown. Auswertung und IHK-Note erst am Ende.</p>
+          </button>
+        </div>
+
+        <div class="options-row">
+          <label class="option-item">
+            <span>Schwierigkeit:</span>
+            <select id="select-difficulty">
+              <option value="all">Alle 12 Aufgaben (Einstieg bis Endgegner)</option>
+              <option value="hard">Nur Klausurniveau &amp; Endgegner (10 Aufgaben)</option>
+            </select>
+          </label>
+
+          <label class="option-item">
+            <input type="checkbox" id="chk-shuffle" />
+            <span>Reihenfolge mischen</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btn-start" style="width: 100%;">
+          Training jetzt starten
+        </button>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         SCREEN 2: QUIZ-ANSICHT
+         ====================================================================== -->
+    <main id="screen-quiz" class="hidden">
+      <div class="hud">
+        <span id="hud-progress">Aufgabe 1 von 12</span>
+        <span id="hud-score">Punkte: 0 / 12</span>
+        <span id="hud-timer" class="timer-pill hidden">20:00</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <section class="card">
+        <div class="question-meta">
+          <span class="badge badge-accent" id="q-type-badge">Typ</span>
+          <span class="badge" id="q-diff-badge">Schwierigkeit</span>
+        </div>
+
+        <h2 id="q-title">Aufgabentitel</h2>
+        <div id="q-scenario" class="scenario-box hidden"></div>
+        <p id="q-instruction" class="instruction"></p>
+
+        <!-- Dynamischer Interaktionsbereich -->
+        <div id="q-interactive"></div>
+
+        <!-- Sofort-Feedback im Trainingsmodus -->
+        <div id="q-feedback" class="feedback-box hidden">
+          <div class="feedback-title" id="feedback-title"></div>
+          <p class="feedback-body" id="feedback-body"></p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-prev">← Zurück</button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="btn-check">Antwort prüfen</button>
+            <button type="button" class="btn btn-primary hidden" id="btn-next">Nächste Aufgabe →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         SCREEN 3: ENDAUSWERTUNG & SPICKZETTEL
+         ====================================================================== -->
+    <main id="screen-result" class="hidden">
+      <section class="card">
+        <div class="score-hero">
+          <div class="score-percent" id="res-percent">0 %</div>
+          <div class="score-grade" id="res-grade">IHK-Bewertung</div>
+          <p class="subtitle" id="res-summary" style="margin-top: 8px; margin-bottom: 0;"></p>
+        </div>
+
+        <h3>Auswertung nach Fragetyp</h3>
+        <div class="breakdown-grid" id="res-breakdown"></div>
+
+        <div class="btn-row" style="margin-bottom: 24px;">
+          <button type="button" class="btn btn-primary" id="btn-retry-wrong">Nur falsch beantwortete Fragen wiederholen</button>
+          <button type="button" class="btn btn-secondary" id="btn-restart">Komplett neu starten</button>
+        </div>
+
+        <h3>Detaillierte Musterlösungen</h3>
+        <div id="res-review-list"></div>
+
+        <!-- Aufklappbarer Paragrafen-Spickzettel -->
+        <details class="cheatsheet">
+          <summary>
+            <span>Paragrafen-Spickzettel (§ 3, § 37, § 152, § 233a, § 238, § 240 AO)</span>
+            <span>▼</span>
+          </summary>
+          <div class="cheatsheet-grid">
+            <div class="law-card">
+              <strong>§ 3 Abs. 1 AO – Steuerbegriff</strong>
+              Geldleistungen ohne Gegenleistung für eine besondere Leistung, von einem öffentlich-rechtlichen Gemeinwesen zur Einnahmeerzielung auferlegt. (Keine Gebühren, Beiträge oder Geldbußen!)
+            </div>
+            <div class="law-card">
+              <strong>§ 3 Abs. 4 &amp; Abs. 5 AO – Nebenleistungen</strong>
+              Abschließender Katalog (u. a. Verspätungszuschläge § 152, Zuschläge § 162 Abs. 4, Zinsen §§ 233–237, Säumniszuschläge § 240, Zwangsgelder § 329, Kosten § 89, Verzögerungsgelder § 146 Abs. 2c / § 200a). Aufkommen: verwaltende Körperschaft (Abs. 5 S. 1), Ausnahme Zinsen: wie Hauptsteuer (Abs. 5 S. 2).
+            </div>
+            <div class="law-card">
+              <strong>§ 37 Abs. 1 AO – Steuerschuldverhältnis</strong>
+              Umfasst Steueranspruch, Steuervergütungsanspruch, Haftungsanspruch (§ 69 AO), Anspruch auf steuerliche Nebenleistungen und Erstattungsanspruch.
+            </div>
+            <div class="law-card">
+              <strong>§ 152 AO – Verspätungszuschlag</strong>
+              Ermessen (Abs. 1), aber gebundene Pflichtfestsetzung nach Ablauf der 14-Monats-Frist (Abs. 2; mind. 25 € pro angefangenem Monat). Muss durch Verwaltungsakt festgesetzt werden.
+            </div>
+            <div class="law-card">
+              <strong>§ 233a &amp; § 238 AO – Zinsen</strong>
+              Vollverzinsung (§ 233a AO): seit 2019 abgesenkt auf 0,15 %/Monat = 1,8 % p. a. (§ 238 Abs. 1a AO). Alle anderen Zinsarten (§§ 234–237 AO) bleiben bei 0,5 %/Monat (§ 238 Abs. 1 AO).
+            </div>
+            <div class="law-card">
+              <strong>§ 240 AO – Säumniszuschlag</strong>
+              Entsteht kraft Gesetzes (1 % pro angefangenem Monat auf volle 50 € abgerundet). Kumulationsverbot: niemals auf Nebenleistungen (Abs. 2). 3-Tage-Schonfrist nur bei Überweisung, nicht bei Bar-/Scheckzahlung (Abs. 3). Rechtsschutz: Abrechnungsbescheid (§ 218 Abs. 2 AO).
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DATENBANK: EXAKTE 12 KLAUSURAUFGABEN (§ 3 AO & NEBENLEISTUNGEN)
+       ========================================================================== */
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: "Text-Minenfeld",
+        mechanic: "minefield",
+        difficulty: "Einstieg",
+        title: "Azubi-Briefing im Hotel Spreeblick",
+        instruction: "Klicke im folgenden Fachtext direkt auf das EINE falsche Textsegment [A–D].",
+        segments: [
+          {
+            tag: "A",
+            text: "Steuern sind nach § 3 Abs. 1 AO Geldleistungen, die nicht eine Gegenleistung für eine besondere Leistung darstellen und von einem öffentlich-rechtlichen Gemeinwesen zur Erzielung von Einnahmen auferlegt werden."
+          },
+          {
+            tag: "B",
+            text: "Die steuerlichen Nebenleistungen hingegen sind direkt in § 3 Abs. 1 Satz 2 AO geregelt und umfassen als offene Beispielaufzählung unter anderem auch Geldbußen wegen Ordnungswidrigkeiten."
+          },
+          {
+            tag: "C",
+            text: "Da Gebühren und Beiträge an eine konkrete staatliche Leistung beziehungsweise Vorteilsmöglichkeit anknüpfen, fallen sie weder unter § 3 Abs. 1 AO noch unter den Katalog des § 3 Abs. 4 AO."
+          },
+          {
+            tag: "D",
+            text: "Neben den eigentlichen Steueransprüchen gehören auch die Ansprüche auf steuerliche Nebenleistungen zu den Ansprüchen aus dem Steuerschuldverhältnis gemäß § 37 Abs. 1 AO."
+          }
+        ],
+        correct: 1,
+        explanation: "Segment [B] enthält gleich zwei klassische Klausurfallen: Steuerliche Nebenleistungen sind abschließend in § 3 Abs. 4 AO (nicht § 3 Abs. 1 AO!) aufgezählt, und Geldbußen (z. B. § 378 AO / OWiG) gehören ausdrücklich nicht dazu."
+      },
+      {
+        id: 2,
+        type: "Antwort-Raster",
+        mechanic: "matrix",
+        difficulty: "Einstieg",
+        title: "Posteingang im Bistro Bergmann",
+        instruction: "Ordne alle 4 Zahlungsaufforderungen fehlerfrei der exakt zutreffenden rechtlichen Kategorie zu.",
+        allOrNothing: true,
+        columns: [
+          "Steuer (§ 3 Abs. 1 AO)",
+          "Steuerl. Nebenleistung (§ 3 Abs. 4 AO)",
+          "Haftungsanspruch (§ 37 / § 69 AO)",
+          "Sonstige Sanktion/Abgabe (kein § 3 AO)"
+        ],
+        rows: [
+          { text: "Gewerbesteuer-Vorauszahlung an das Finanzamt", correctCol: 0 },
+          { text: "Verspätungszuschlag nach § 152 AO wegen verspäteter USt-Jahreserklärung", correctCol: 1 },
+          { text: "Haftungsbescheid gegen den GmbH-Geschäftsführer (§ 69 i. V. m. § 191 AO) wegen nicht abgeführter Lohnsteuer", correctCol: 2 },
+          { text: "Geldbuße nach § 378 AO wegen leichtfertiger Steuerverkürzung", correctCol: 3 }
+        ],
+        explanation: "Gewerbesteuer ist eine Realsteuer (§ 3 Abs. 1 u. 2 AO); der Verspätungszuschlag steht in § 3 Abs. 4 Nr. 2 AO; der Haftungsanspruch ist ein eigenständiger Anspruch aus dem Steuerschuldverhältnis (§ 37 Abs. 1 AO), aber keine Nebenleistung; Geldbußen sind bußgeldrechtliche Sanktionen außerhalb von § 3 AO."
+      },
+      {
+        id: 3,
+        type: "Negativ-Falle",
+        mechanic: "single",
+        difficulty: "Klausurniveau",
+        title: "Säumnis-Check bei der Kaffeerösterei Neukölln GmbH",
+        instruction: "Drei dieser Fachsätze zum Säumniszuschlag (§ 240 AO) sind zutreffend – finde exakt die EINE falsche Aussage!",
+        options: [
+          "Der Säumniszuschlag beträgt 1 % für jeden angefangenen Monat der Säumnis und berechnet sich nach dem auf den nächsten durch 50 € teilbaren Betrag abgerundeten rückständigen Steuerbetrag.",
+          "Bei Zahlung durch Überweisung gilt eine dreitägige Zahlungsschonfrist (§ 240 Abs. 3 AO), sodass bei Geldeingang am dritten Tag nach Fälligkeit kein Säumniszuschlag erhoben wird.",
+          "Bleibt ein bereits festgesetzter Verspätungszuschlag nach Fälligkeit über einen Monat unbezahlt, entsteht auch auf diesen Verspätungszuschlag ein monatlicher Säumniszuschlag von 1 %.",
+          "Säumniszuschläge entstehen kraft Gesetzes allein durch Ablauf des Fälligkeitstages und bedürfen keiner vorherigen Festsetzung durch Bescheid."
+        ],
+        correct: 2,
+        explanation: "Nach § 240 Abs. 2 AO gilt das strikte Kumulationsverbot: Auf steuerliche Nebenleistungen (wie Verspätungszuschläge oder Zinsen) werden keine Säumniszuschläge erhoben."
+      },
+      {
+        id: 4,
+        type: "Zwillingsmatrix",
+        mechanic: "twin",
+        difficulty: "Klausurniveau",
+        title: "Ertragshoheit bei der Velo-Catering GmbH (Berlin)",
+        scenario: "Die Velo-Catering GmbH mit Sitz in Berlin zahlt ihre festgesetzte Körperschaftsteuer (Gemeinschaftsteuer) verspätet. Das Berliner Finanzamt vereinnahmt daraufhin Nachzahlungszinsen (§ 233a AO) sowie einen Säumniszuschlag (§ 240 AO).",
+        instruction: "Prüfe beide Aussagen (I & II) und wähle die exakt zutreffende Kombination.",
+        statement1: "Das Aufkommen des Säumniszuschlags steht nach § 3 Abs. 5 Satz 1 AO grundsätzlich der verwaltenden Körperschaft – hier dem Land Berlin – zu.",
+        statement2: "Das Aufkommen der Nachzahlungszinsen (§ 233a AO) fließt ebenfalls vollständig dem Land Berlin zu, weil das Land die Körperschaftsteuer verwaltet.",
+        options: [
+          "Nur Aussage I ist richtig",
+          "Nur Aussage II ist richtig",
+          "Beide Aussagen sind richtig",
+          "Keine der Aussagen ist richtig"
+        ],
+        correct: 0,
+        explanation: "§ 3 Abs. 5 Satz 1 AO weist das Aufkommen steuerlicher Nebenleistungen grundsätzlich der verwaltenden Körperschaft (Land Berlin) zu. Ausnahme in § 3 Abs. 5 Satz 2 AO: Das Aufkommen von Zinsen richtet sich nach dem Aufkommen der jeweiligen Steuerart – bei der Körperschaftsteuer (Gemeinschaftsteuer, Art. 106 Abs. 3 GG) also je zur Hälfte an Bund und Land Berlin!"
+      },
+      {
+        id: 5,
+        type: "All-Quantor-Falle",
+        mechanic: "single",
+        difficulty: "Klausurniveau",
+        title: "Absolute Behauptungen im Prüfungsgespräch",
+        instruction: "Drei Aussagen mit Signalwörtern („ausnahmslos“, „immer“, „stets“) scheitern an versteckten Gesetzesausnahmen – nur EINE Aussage mit absolutem Wortlaut („niemals“) trifft uneingeschränkt zu!",
+        optionsHtml: [
+          "Die dreitägige Zahlungsschonfrist des § 240 Abs. 3 AO gilt <span class='quantor-highlight'>ausnahmslos</span> für jede Zahlungsart, mit der ein Steuerpflichtiger seine Steuerschuld begleicht.",
+          "Die Festsetzung eines Verspätungszuschlags nach § 152 AO liegt <span class='quantor-highlight'>immer</span> im freien Ermessen des Finanzamts.",
+          "Steuerliche Nebenleistungen, die zu einer betrieblichen, abziehbaren Steuer wie der Umsatzsteuer anfallen, sind <span class='quantor-highlight'>stets</span> als Betriebsausgaben abziehbar.",
+          "Auf steuerliche Nebenleistungen werden gemäß § 240 Abs. 2 AO <span class='quantor-highlight'>niemals</span> Säumniszuschläge erhoben."
+        ],
+        correct: 3,
+        explanation: "A scheitert an § 240 Abs. 3 Satz 1 AO (keine Schonfrist bei Bar- oder Scheckzahlung); B scheitert an § 152 Abs. 2 AO (gebundene Pflichtfestsetzung bei Überschreiten der 14-Monats-Frist); C scheitert an § 4 Abs. 5 Satz 1 Nr. 8a EStG (Hinterziehungszinsen nach § 235 AO sind niemals abziehbar). Nur D gibt § 240 Abs. 2 AO uneingeschränkt korrekt wieder."
+      },
+      {
+        id: 6,
+        type: "„Weil“-Kausalfalle",
+        mechanic: "weil",
+        difficulty: "Endgegner",
+        title: "Zinsbescheid für das Hotel am Tempelhofer Feld",
+        scenario: "Im Jahr 2026 erhält die Hotel am Tempelhofer Feld GmbH einen Bescheid über Nachzahlungszinsen nach § 233a AO für den Veranlagungszeitraum 2023.",
+        instruction: "Prüfe Behauptung, Begründung UND ob die logische Kausalität („WEIL“) tatsächlich trägt.",
+        claim: "Der Zinssatz für die Nachzahlungszinsen nach § 233a AO beträgt 0,15 % für jeden vollen Monat (1,8 % pro Jahr),",
+        reason: "durch § 238 Abs. 1a AO sämtliche Zinsarten der Abgabenordnung – einschließlich Stundungs- und Hinterziehungszinsen – einheitlich auf 0,15 % pro Monat abgesenkt wurden.",
+        options: [
+          "Behauptung richtig, Begründung richtig, Kausalität („weil“) richtig",
+          "Behauptung richtig, Begründung richtig, Kausalität („weil“) falsch",
+          "Behauptung richtig, Begründung falsch",
+          "Behauptung falsch, Begründung richtig",
+          "Beide Aussagen sind falsch"
+        ],
+        correct: 2,
+        explanation: "Die Behauptung stimmt (§ 238 Abs. 1a AO legt seit 2019 0,15 %/Monat = 1,8 % p. a. für Zinsen nach § 233a AO fest). Die Begründung ist aber falsch: Der abgesenkte Zinssatz gilt ausschließlich für § 233a AO. Für Stundungs- (§ 234), Hinterziehungs- (§ 235), Prozess- (§ 236) und Aussetzungszinsen (§ 237 AO) gelten weiterhin 0,5 % pro Monat (§ 238 Abs. 1 AO)!"
+      },
+      {
+        id: 7,
+        type: "Prozess-Reihenfolge",
+        mechanic: "order",
+        difficulty: "Klausurniveau",
+        title: "Von der vergessenen Erklärung bis zum Säumniszuschlag (Bäckerei Kreuzberg e. K.)",
+        instruction: "Bringe die 5 Verfahrensschritte in die exakt richtige zeitliche und rechtliche Reihenfolge (per ▲/▼-Buttons oder Drag & Drop).",
+        allOrNothing: true,
+        steps: [
+          "Ablauf der gesetzlichen Erklärungsfrist (§ 149 Abs. 2 AO) für die Umsatzsteuer-Jahreserklärung.",
+          "Überschreiten der 14-Monats-Frist ohne Abgabe -> Auslösen der Pflichtfestsetzung eines Verspätungszuschlags (§ 152 Abs. 2 AO, mind. 25 €/Monat).",
+          "Bekanntgabe des Steuerbescheids inkl. Verspätungszuschlag und Lauf der Zahlungsfrist bis zum Fälligkeitstag (§ 220 AO).",
+          "Verstreichen des Fälligkeitstages sowie Ablauf der dreitägigen Überweisungs-Schonfrist (§ 240 Abs. 3 AO).",
+          "Gesetzliche Entstehung des monatlichen Säumniszuschlags (1 % auf den auf volle 50 € abgerundeten reinen Steuerbetrag, § 240 Abs. 1 u. 2 AO)."
+        ],
+        explanation: "Erst wird die Erklärungsfrist versäumt (§ 149 AO), nach 14 Monaten greift der obligatorische Verspätungszuschlag (§ 152 Abs. 2 AO), der im Bescheid mit der Steuer festgesetzt wird. Erst nach Bekanntgabe, Fälligkeit und Ablauf der 3-Tage-Schonfrist (bei Überweisung) entsteht kraft Gesetzes der Säumniszuschlag ausschließlich auf den abgerundeten Steuerbetrag."
+      },
+      {
+        id: 8,
+        type: "Mehrfachauswahl",
+        mechanic: "multi",
+        difficulty: "Endgegner",
+        title: "Außenprüfung bei der Trattoria Mitte GmbH",
+        instruction: "Markiere ALLE Posten, die im abschließenden Katalog der steuerlichen Nebenleistungen des § 3 Abs. 4 AO stehen.",
+        allOrNothing: true,
+        options: [
+          "Verzögerungsgeld nach § 146 Abs. 2c AO wegen Pflichtverletzungen bei elektronischer Buchführung im Ausland",
+          "Gebühr für eine verbindliche Auskunft des Finanzamts nach § 89 Abs. 3 AO",
+          "Sicherheitsleistung nach § 241 AO zur Abwendung von Vollstreckungsmaßnahmen",
+          "Zwangsgeld nach § 329 AO zur Erzwingung der Steuererklärungsabgabe",
+          "Geldstrafe wegen vorsätzlicher Steuerhinterziehung nach § 370 AO"
+        ],
+        correct: [0, 1, 3],
+        explanation: "Im abschließenden Katalog des § 3 Abs. 4 AO stehen Nr. 1 (§ 146 Abs. 2c AO), Nr. 6 (Zwangsgelder § 329 AO) und Nr. 7 (Kosten nach § 89 AO). Sicherheitsleistungen (§ 241 AO) und strafrechtliche Geldstrafen (§ 370 AO) sind keine steuerlichen Nebenleistungen."
+      },
+      {
+        id: 9,
+        type: "Zwillingsmatrix",
+        mechanic: "twin",
+        difficulty: "Klausurniveau",
+        title: "Kontoauszug bei Feinkost Havel",
+        scenario: "Bei Caterer Feinkost Havel sind am Fälligkeitstag offen: 12.480,00 € Umsatzsteuer, 300,00 € festgesetzter Verspätungszuschlag (§ 152 AO) und 120,00 € Nachzahlungszinsen (§ 233a AO). Die Überweisung geht 14 Tage zu spät ein.",
+        instruction: "Prüfe beide Aussagen (I & II) und wähle die exakt zutreffende Kombination.",
+        statement1: "Der monatliche Säumniszuschlag beträgt exakt 124,50 €.",
+        statement2: "Hätte der Inhaber den gesamten offenen Betrag statt per Überweisung zwei Tage nach Fälligkeit bar an der Finanzkasse eingezahlt, wäre wegen der 3-Tage-Schonfrist kein Säumniszuschlag angefallen.",
+        options: [
+          "Nur Aussage I ist richtig",
+          "Nur Aussage II ist richtig",
+          "Beide Aussagen sind richtig",
+          "Keine der Aussagen ist richtig"
+        ],
+        correct: 0,
+        explanation: "Zu I: Nach § 240 Abs. 2 AO bleiben Verspätungszuschlag (300 €) und Zinsen (120 €) außen vor. Die reine USt (12.480 €) wird nach § 240 Abs. 1 Satz 1 AO auf den nächsten durch 50 € teilbaren Betrag abgerundet -> 12.450 €; 1 % davon = 124,50 € (richtig!). Zu II: Die 3-tägige Schonfrist des § 240 Abs. 3 Satz 1 AO gilt nicht bei Bar- oder Scheckzahlung (falsch!)."
+      },
+      {
+        id: 10,
+        type: "Antwort-Raster",
+        mechanic: "matrix",
+        difficulty: "Endgegner",
+        title: "Betriebsausgabenabzug bei der Spree-Gastro GmbH",
+        instruction: "Entscheide für alle 4 steuerlichen Nebenleistungen der GmbH fehlerfrei, ob sie das zu versteuernde Einkommen mindern dürfen oder nicht abziehbar sind.",
+        allOrNothing: true,
+        columns: [
+          "Als Betriebsausgabe abziehbar",
+          "Nicht abziehbar (Hinzurechnung)"
+        ],
+        rows: [
+          { text: "Verspätungszuschlag (§ 152 AO) zur Umsatzsteuer", correctCol: 0 },
+          { text: "Nachzahlungszinsen (§ 233a AO) zur Körperschaftsteuer", correctCol: 1 },
+          { text: "Säumniszuschlag (§ 240 AO) zur Gewerbesteuer", correctCol: 1 },
+          { text: "Hinterziehungszinsen (§ 235 AO) zur Umsatzsteuer", correctCol: 1 }
+        ],
+        explanation: "Grundsatz der Akzessorietät: Nebenleistungen teilen das Schicksal der Hauptsteuer. USt ist abziehbar -> Verspätungszuschlag abziehbar. KSt (§ 10 Nr. 2 KStG) und GewSt (§ 4 Abs. 5b EStG) sind nicht abziehbar -> deren Nebenleistungen ebenfalls nicht. Wichtige Spezialfalle: Hinterziehungszinsen (§ 235 AO) sind nach § 4 Abs. 5 Satz 1 Nr. 8a EStG selbst bei abziehbaren Steuern wie der USt niemals abziehbar!"
+      },
+      {
+        id: 11,
+        type: "„Weil“-Kausalfalle",
+        mechanic: "weil",
+        difficulty: "Klausurniveau",
+        title: "Einspruch im Café Rixdorf",
+        scenario: "Die Inhaberin des Café Rixdorf entdeckt auf ihrer Zahlungsübersicht des Finanzamts einen Säumniszuschlag von 85,00 € und sucht vergeblich nach einem gesonderten Festsetzungsbescheid.",
+        instruction: "Prüfe Behauptung, Begründung UND ob die logische Kausalität („WEIL“) tatsächlich trägt.",
+        claim: "Das Finanzamt darf den Säumniszuschlag auch ohne vorherigen gesonderten Festsetzungsbescheid erheben und vollstrecken,",
+        reason: "Säumniszuschläge kraft Gesetzes (§ 240 Abs. 1 AO) entstehen und Streitigkeiten über ihre Verwirklichung erst über einen Abrechnungsbescheid (§ 218 Abs. 2 AO) geklärt werden.",
+        options: [
+          "Behauptung richtig, Begründung richtig, Kausalität („weil“) richtig",
+          "Behauptung richtig, Begründung richtig, Kausalität („weil“) falsch",
+          "Behauptung richtig, Begründung falsch",
+          "Behauptung falsch, Begründung richtig",
+          "Beide Aussagen sind falsch"
+        ],
+        correct: 0,
+        explanation: "Beide Teilaussagen und ihre logische Verknüpfung stimmen vollständig: Weil Säumniszuschläge automatisch kraft Gesetzes entstehen (§ 240 Abs. 1 AO), entfällt ein Festsetzungsbescheid; Rechtsschutz gegen die Erhebung erfolgt über einen Antrag auf Abrechnungsbescheid nach § 218 Abs. 2 AO (gegen den dann Einspruch zulässig ist)."
+      },
+      {
+        id: 12,
+        type: "Text-Minenfeld",
+        mechanic: "minefield",
+        difficulty: "Endgegner",
+        title: "Großbetriebsprüfung bei der Alpen & Spree Hospitality GmbH",
+        instruction: "Klicke im folgenden Prüfungsbericht exakt auf das EINE rechtlich fehlerhafte Textsegment [A–D].",
+        segments: [
+          {
+            tag: "A",
+            text: "Verweigert ein Unternehmen bei grenzüberschreitenden Geschäftsbeziehungen die Vorlage verwertbarer Verrechnungspreisdokumentationen (§ 90 Abs. 3 AO), kann das Finanzamt einen Zuschlag nach § 162 Abs. 4 AO festsetzen."
+          },
+          {
+            tag: "B",
+            text: "Kommt der Steuerpflichtige einem qualifizierten Mitwirkungsverlangen während einer Außenprüfung nicht nach, droht ein Verzögerungsgeld nach § 200a Abs. 2 AO, das gemäß § 3 Abs. 4 Nr. 10 AO eine steuerliche Nebenleistung ist."
+          },
+          {
+            tag: "C",
+            text: "Das Aufkommen aus Zuschlägen nach § 162 Abs. 4 AO und Verzögerungsgeldern nach § 200a AO steht zwingend allein dem Bund zu, da grenzüberschreitende Betriebsprüfungen ausschließlich in die Bundesertragshoheit fallen."
+          },
+          {
+            tag: "D",
+            text: "Im Gegensatz zum kraft Gesetzes entstehenden Säumniszuschlag müssen sowohl der Zuschlag nach § 162 Abs. 4 AO als auch das Verzögerungsgeld nach § 200a AO ausdrücklich durch Verwaltungsakt festgesetzt werden."
+          }
+        ],
+        correct: 2,
+        explanation: "Segment [C] ist falsch! Nach § 3 Abs. 5 Satz 1 AO steht das Aufkommen aller steuerlichen Nebenleistungen (mit Ausnahme der Zinsen in Satz 2) grundsätzlich der verwaltenden Körperschaft zu – bei Prüfung durch ein Landesfinanzamt also dem jeweiligen Bundesland, nicht dem Bund."
+      }
+    ];
+
+    /* ==========================================================================
+       APP STATE
+       ========================================================================== */
+    const state = {
+      mode: "training", // "training" | "exam"
+      difficulty: "all", // "all" | "hard"
+      shuffle: false,
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {}, // { [questionId]: userAnswer }
+      checked: {}, // { [questionId]: boolean } (im Trainingsmodus)
+      timerSeconds: 20 * 60,
+      timerInterval: null,
+      dragSrcIndex: null
+    };
+
+    /* ==========================================================================
+       DOM ELEMENTS
+       ========================================================================== */
+    const el = {
+      screenStart: document.getElementById("screen-start"),
+      screenQuiz: document.getElementById("screen-quiz"),
+      screenResult: document.getElementById("screen-result"),
+      btnTheme: document.getElementById("btn-theme"),
+      btnHome: document.getElementById("btn-home"),
+      modeTraining: document.getElementById("mode-training"),
+      modeExam: document.getElementById("mode-exam"),
+      selectDifficulty: document.getElementById("select-difficulty"),
+      chkShuffle: document.getElementById("chk-shuffle"),
+      btnStart: document.getElementById("btn-start"),
+      hudProgress: document.getElementById("hud-progress"),
+      hudScore: document.getElementById("hud-score"),
+      hudTimer: document.getElementById("hud-timer"),
+      progressFill: document.getElementById("progress-fill"),
+      qTypeBadge: document.getElementById("q-type-badge"),
+      qDiffBadge: document.getElementById("q-diff-badge"),
+      qTitle: document.getElementById("q-title"),
+      qScenario: document.getElementById("q-scenario"),
+      qInstruction: document.getElementById("q-instruction"),
+      qInteractive: document.getElementById("q-interactive"),
+      qFeedback: document.getElementById("q-feedback"),
+      feedbackTitle: document.getElementById("feedback-title"),
+      feedbackBody: document.getElementById("feedback-body"),
+      btnPrev: document.getElementById("btn-prev"),
+      btnCheck: document.getElementById("btn-check"),
+      btnNext: document.getElementById("btn-next"),
+      resPercent: document.getElementById("res-percent"),
+      resGrade: document.getElementById("res-grade"),
+      resSummary: document.getElementById("res-summary"),
+      resBreakdown: document.getElementById("res-breakdown"),
+      resReviewList: document.getElementById("res-review-list"),
+      btnRetryWrong: document.getElementById("btn-retry-wrong"),
+      btnRestart: document.getElementById("btn-restart")
+    };
+
+    /* ==========================================================================
+       UTILITIES
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getIHKGrade(percent) {
+      if (percent >= 92) return "IHK-Note 1 (Sehr gut)";
+      if (percent >= 81) return "IHK-Note 2 (Gut)";
+      if (percent >= 67) return "IHK-Note 3 (Befriedigend)";
+      if (percent >= 50) return "IHK-Note 4 (Ausreichend)";
+      if (percent >= 30) return "IHK-Note 5 (Mangelhaft)";
+      return "IHK-Note 6 (Ungenügend)";
+    }
+
+    function getDiffBadgeClass(diff) {
+      if (diff === "Einstieg") return "badge-easy";
+      if (diff === "Klausurniveau") return "badge-medium";
+      return "badge-hard";
+    }
+
+    /* ==========================================================================
+       EVALUATION LOGIC (Strenge All-or-Nothing-Bewertung)
+       ========================================================================== */
+    function isAnswerComplete(q, ans) {
+      if (ans === undefined || ans === null) return false;
+      if (q.mechanic === "single" || q.mechanic === "twin" || q.mechanic === "weil" || q.mechanic === "minefield") {
+        return typeof ans === "number";
+      }
+      if (q.mechanic === "multi") {
+        return Array.isArray(ans) && ans.length > 0;
+      }
+      if (q.mechanic === "matrix") {
+        return Array.isArray(ans) && ans.length === q.rows.length && ans.every(v => typeof v === "number");
+      }
+      if (q.mechanic === "order") {
+        return Array.isArray(ans) && ans.length === q.steps.length;
+      }
+      return false;
+    }
+
+    function evaluateQuestion(q, ans) {
+      if (!isAnswerComplete(q, ans)) return false;
+      if (q.mechanic === "single" || q.mechanic === "twin" || q.mechanic === "weil" || q.mechanic === "minefield") {
+        return ans === q.correct;
+      }
+      if (q.mechanic === "multi") {
+        const sortedUser = [...ans].sort((a, b) => a - b);
+        const sortedCorrect = [...q.correct].sort((a, b) => a - b);
+        return sortedUser.length === sortedCorrect.length && sortedUser.every((v, i) => v === sortedCorrect[i]);
+      }
+      if (q.mechanic === "matrix") {
+        return q.rows.every((row, idx) => ans[idx] === row.correctCol);
+      }
+      if (q.mechanic === "order") {
+        return ans.every((stepIdx, pos) => stepIdx === pos);
+      }
+      return false;
+    }
+
+    function computeCurrentScore() {
+      let score = 0;
+      state.activeQuestions.forEach(q => {
+        if (state.mode === "training" && !state.checked[q.id]) return;
+        if (evaluateQuestion(q, state.answers[q.id])) score++;
+      });
+      return score;
+    }
+
+    /* ==========================================================================
+       SCREEN MANAGEMENT & TIMER
+       ========================================================================== */
+    function showScreen(name) {
+      el.screenStart.classList.toggle("hidden", name !== "start");
+      el.screenQuiz.classList.toggle("hidden", name !== "quiz");
+      el.screenResult.classList.toggle("hidden", name !== "result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerSeconds = 20 * 60;
+      updateTimerDisplay();
+      el.hudTimer.classList.remove("hidden");
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds--;
+        updateTimerDisplay();
+        if (state.timerSeconds <= 0) {
+          stopTimer();
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(state.timerSeconds / 60);
+      const s = state.timerSeconds % 60;
+      el.hudTimer.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      el.hudTimer.classList.toggle("urgent", state.timerSeconds <= 180);
+    }
+
+    /* ==========================================================================
+       START QUIZ
+       ========================================================================== */
+    function startQuiz(customQuestions = null) {
+      stopTimer();
+      state.difficulty = el.selectDifficulty.value;
+      state.shuffle = el.chkShuffle.checked;
+
+      let pool = customQuestions
+        ? [...customQuestions]
+        : QUESTIONS.filter(q => state.difficulty === "all" || q.difficulty !== "Einstieg");
+
+      if (state.shuffle && !customQuestions) {
+        pool = shuffleArray(pool);
+      }
+
+      state.activeQuestions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.checked = {};
+
+      // Initialisiere gemischte Reihenfolge für Prozess-Reihenfolge-Aufgaben
+      state.activeQuestions.forEach(q => {
+        if (q.mechanic === "order") {
+          let indices = q.steps.map((_, i) => i);
+          let shuffled = shuffleArray(indices);
+          // Sicherstellen, dass sie nicht zufällig schon exakt richtig liegt
+          if (shuffled.every((v, i) => v === i)) {
+            [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+          }
+          state.answers[q.id] = shuffled;
+        }
+      });
+
+      if (state.mode === "exam") {
+        el.hudScore.classList.add("hidden");
+        startTimer();
+      } else {
+        el.hudScore.classList.remove("hidden");
+        el.hudTimer.classList.add("hidden");
+      }
+
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    /* ==========================================================================
+       RENDER QUESTION
+       ========================================================================== */
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const isLocked = state.mode === "training" && Boolean(state.checked[q.id]);
+
+      // HUD & Progress
+      el.hudProgress.textContent = `Aufgabe ${state.currentIndex + 1} von ${total}`;
+      el.hudScore.textContent = `Punkte: ${computeCurrentScore()} / ${total}`;
+      el.progressFill.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      // Badges & Header
+      el.qTypeBadge.textContent = q.type;
+      el.qDiffBadge.textContent = q.difficulty;
+      el.qDiffBadge.className = `badge ${getDiffBadgeClass(q.difficulty)}`;
+      el.qTitle.textContent = q.title;
+
+      if (q.scenario) {
+        el.qScenario.textContent = q.scenario;
+        el.qScenario.classList.remove("hidden");
+      } else {
+        el.qScenario.classList.add("hidden");
+      }
+
+      el.qInstruction.innerHTML = q.instruction +
+        (q.allOrNothing ? `<span class="all-or-nothing-hint">0 Teilpunkte bei Fehlwahl</span>` : "");
+
+      // Interaktiven Bereich rendern
+      el.qInteractive.innerHTML = "";
+      if (q.mechanic === "single") renderSingle(q, isLocked);
+      else if (q.mechanic === "twin") renderTwin(q, isLocked);
+      else if (q.mechanic === "weil") renderWeil(q, isLocked);
+      else if (q.mechanic === "multi") renderMulti(q, isLocked);
+      else if (q.mechanic === "minefield") renderMinefield(q, isLocked);
+      else if (q.mechanic === "matrix") renderMatrix(q, isLocked);
+      else if (q.mechanic === "order") renderOrder(q, isLocked);
+
+      // Feedback-Box
+      if (isLocked) {
+        const correct = evaluateQuestion(q, state.answers[q.id]);
+        el.qFeedback.className = `feedback-box ${correct ? "correct" : "wrong"}`;
+        el.feedbackTitle.textContent = correct ? "✓ Korrekt gelöst!" : "✕ Leider falsch – Klausurfalle!";
+        el.feedbackBody.textContent = q.explanation;
+        el.qFeedback.classList.remove("hidden");
+      } else {
+        el.qFeedback.classList.add("hidden");
+      }
+
+      // Navigation Buttons
+      el.btnPrev.disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+
+      if (state.mode === "training") {
+        el.btnCheck.classList.toggle("hidden", isLocked);
+        el.btnCheck.disabled = !isAnswerComplete(q, state.answers[q.id]);
+        el.btnNext.classList.toggle("hidden", !isLocked);
+        el.btnNext.textContent = isLast ? "Auswertung anzeigen →" : "Nächste Aufgabe →";
+      } else {
+        el.btnCheck.classList.add("hidden");
+        el.btnNext.classList.remove("hidden");
+        el.btnNext.textContent = isLast ? "Klausur abgeben & auswerten" : "Weiter →";
+      }
+    }
+
+    function updateCheckButtonState(q) {
+      if (state.mode === "training" && !state.checked[q.id]) {
+        el.btnCheck.disabled = !isAnswerComplete(q, state.answers[q.id]);
+      }
+    }
+
+    /* --- 1. Single Choice (Negativ-Falle & All-Quantor-Falle) --- */
+    function renderSingle(q, isLocked) {
+      const list = document.createElement("div");
+      list.className = "options-list";
+      const items = q.optionsHtml || q.options;
+      const letters = ["A", "B", "C", "D", "E"];
+
+      items.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = isLocked;
+
+        const isSelected = state.answers[q.id] === idx;
+        if (isSelected) btn.classList.add("selected");
+        if (isLocked) {
+          if (idx === q.correct) btn.classList.add("correct");
+          else if (isSelected && idx !== q.correct) btn.classList.add("wrong");
+        }
+
+        btn.innerHTML = `<span class="option-marker">${letters[idx]}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          renderQuestion();
+        });
+        list.appendChild(btn);
+      });
+      el.qInteractive.appendChild(list);
+    }
+
+    /* --- 2. Zwillingsmatrix --- */
+    function renderTwin(q, isLocked) {
+      const box = document.createElement("div");
+      box.className = "statements-box";
+      box.innerHTML = `
+        <div class="statement-item"><span class="statement-label">Aussage I:</span> ${q.statement1}</div>
+        <div class="statement-item"><span class="statement-label">Aussage II:</span> ${q.statement2}</div>
+      `;
+      el.qInteractive.appendChild(box);
+      renderSingle(q, isLocked);
+    }
+
+    /* --- 3. „Weil“-Kausalfalle --- */
+    function renderWeil(q, isLocked) {
+      const box = document.createElement("div");
+      box.className = "statements-box";
+      box.innerHTML = `
+        <div class="statement-item"><span class="statement-label">Behauptung:</span> ${q.claim}</div>
+        <div class="weil-connector">▼ WEIL ▼</div>
+        <div class="statement-item"><span class="statement-label">Begründung:</span> ${q.reason}</div>
+      `;
+      el.qInteractive.appendChild(box);
+      renderSingle(q, isLocked);
+    }
+
+    /* --- 4. Mehrfachauswahl --- */
+    function renderMulti(q, isLocked) {
+      const list = document.createElement("div");
+      list.className = "options-list";
+      const current = state.answers[q.id] || [];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn checkbox-opt";
+        btn.disabled = isLocked;
+
+        const isSelected = current.includes(idx);
+        const isCorrectOpt = q.correct.includes(idx);
+
+        if (isSelected) btn.classList.add("selected");
+        if (isLocked) {
+          if (isCorrectOpt) btn.classList.add("correct");
+          else if (isSelected && !isCorrectOpt) btn.classList.add("wrong");
+        }
+
+        btn.innerHTML = `<span class="option-marker">${isSelected ? "✓" : ""}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => {
+          const next = new Set(state.answers[q.id] || []);
+          if (next.has(idx)) next.delete(idx);
+          else next.add(idx);
+          state.answers[q.id] = Array.from(next);
+          renderQuestion();
+        });
+        list.appendChild(btn);
+      });
+      el.qInteractive.appendChild(list);
+    }
+
+    /* --- 5. Text-Minenfeld --- */
+    function renderMinefield(q, isLocked) {
+      const container = document.createElement("div");
+      container.className = "minefield-text";
+
+      q.segments.forEach((seg, idx) => {
+        const span = document.createElement("span");
+        span.className = "mine-segment";
+        span.setAttribute("role", "button");
+        span.setAttribute("tabindex", isLocked ? "-1" : "0");
+
+        const isSelected = state.answers[q.id] === idx;
+        if (isLocked) span.classList.add("locked");
+        if (isSelected) span.classList.add("selected");
+        if (isLocked) {
+          if (idx === q.correct) span.classList.add("correct");
+          else if (isSelected && idx !== q.correct) span.classList.add("wrong");
+        }
+
+        span.innerHTML = `<span class="mine-tag">[${seg.tag}]</span>${seg.text}`;
+        if (!isLocked) {
+          const selectSeg = () => {
+            state.answers[q.id] = idx;
+            renderQuestion();
+          };
+          span.addEventListener("click", selectSeg);
+          span.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectSeg();
+            }
+          });
+        }
+        container.appendChild(span);
+        container.appendChild(document.createTextNode(" "));
+      });
+      el.qInteractive.appendChild(container);
+    }
+
+    /* --- 6. Antwort-Raster (Desktop-Tabelle + Mobile-Karten) --- */
+    function renderMatrix(q, isLocked) {
+      if (!Array.isArray(state.answers[q.id])) {
+        state.answers[q.id] = new Array(q.rows.length).fill(null);
+      }
+      const current = state.answers[q.id];
+
+      // Desktop-Tabelle
+      const table = document.createElement("table");
+      table.className = "matrix-desktop";
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      headRow.innerHTML = `<th>Geschäftsvorfall / Fall</th>` + q.columns.map(c => `<th>${c}</th>`).join("");
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      q.rows.forEach((row, rIdx) => {
+        const tr = document.createElement("tr");
+        if (isLocked) {
+          tr.className = current[rIdx] === row.correctCol ? "matrix-row-correct" : "matrix-row-wrong";
+        }
+
+        const tdText = document.createElement("td");
+        tdText.textContent = row.text;
+        tr.appendChild(tdText);
+
+        q.columns.forEach((_, cIdx) => {
+          const td = document.createElement("td");
+          td.className = "matrix-radio-cell";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "matrix-radio-btn";
+          btn.disabled = isLocked;
+          if (current[rIdx] === cIdx) btn.classList.add("selected");
+          if (isLocked && cIdx === row.correctCol) {
+            btn.style.borderColor = "var(--success)";
+            btn.style.background = "var(--success)";
+          }
+
+          const choose = () => {
+            if (isLocked) return;
+            current[rIdx] = cIdx;
+            renderQuestion();
+          };
+          td.addEventListener("click", choose);
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      el.qInteractive.appendChild(table);
+
+      // Mobile-Karten
+      const mobileWrap = document.createElement("div");
+      mobileWrap.className = "matrix-mobile";
+      q.rows.forEach((row, rIdx) => {
+        const card = document.createElement("div");
+        card.className = "matrix-card";
+        if (isLocked) {
+          card.style.borderColor = current[rIdx] === row.correctCol ? "var(--success)" : "var(--danger)";
+        }
+
+        const title = document.createElement("div");
+        title.className = "matrix-card-title";
+        title.textContent = `${rIdx + 1}. ${row.text}`;
+        card.appendChild(title);
+
+        const pills = document.createElement("div");
+        pills.className = "pill-group";
+        q.columns.forEach((colLabel, cIdx) => {
+          const pBtn = document.createElement("button");
+          pBtn.type = "button";
+          pBtn.className = "pill-btn";
+          pBtn.disabled = isLocked;
+          pBtn.textContent = colLabel;
+          if (current[rIdx] === cIdx) pBtn.classList.add("selected");
+          if (isLocked && cIdx === row.correctCol) {
+            pBtn.style.background = "var(--success)";
+            pBtn.style.color = "#fff";
+            pBtn.style.borderColor = "var(--success)";
+          }
+          pBtn.addEventListener("click", () => {
+            current[rIdx] = cIdx;
+            renderQuestion();
+          });
+          pills.appendChild(pBtn);
+        });
+        card.appendChild(pills);
+        mobileWrap.appendChild(card);
+      });
+      el.qInteractive.appendChild(mobileWrap);
+    }
+
+    /* --- 7. Prozess-Reihenfolge (Drag & Drop + Touch-Buttons) --- */
+    function renderOrder(q, isLocked) {
+      const order = state.answers[q.id];
+      const list = document.createElement("div");
+      list.className = "order-list";
+
+      order.forEach((stepIdx, pos) => {
+        const item = document.createElement("div");
+        item.className = "order-item";
+        item.draggable = !isLocked;
+
+        if (isLocked) {
+          item.classList.add(stepIdx === pos ? "correct" : "wrong");
+        }
+
+        item.innerHTML = `
+          <span class="order-num">${pos + 1}</span>
+          <span class="order-text">${q.steps[stepIdx]}</span>
+        `;
+
+        if (!isLocked) {
+          const controls = document.createElement("div");
+          controls.className = "order-controls";
+
+          const btnUp = document.createElement("button");
+          btnUp.type = "button";
+          btnUp.className = "order-btn";
+          btnUp.textContent = "▲";
+          btnUp.disabled = pos === 0;
+          btnUp.addEventListener("click", () => {
+            [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]];
+            renderQuestion();
+          });
+
+          const btnDown = document.createElement("button");
+          btnDown.type = "button";
+          btnDown.className = "order-btn";
+          btnDown.textContent = "▼";
+          btnDown.disabled = pos === order.length - 1;
+          btnDown.addEventListener("click", () => {
+            [order[pos + 1], order[pos]] = [order[pos], order[pos + 1]];
+            renderQuestion();
+          });
+
+          controls.appendChild(btnUp);
+          controls.appendChild(btnDown);
+          item.appendChild(controls);
+
+          // Drag & Drop Events
+          item.addEventListener("dragstart", () => {
+            state.dragSrcIndex = pos;
+            item.classList.add("dragging");
+          });
+          item.addEventListener("dragend", () => {
+            item.classList.remove("dragging");
+          });
+          item.addEventListener("dragover", e => e.preventDefault());
+          item.addEventListener("drop", e => {
+            e.preventDefault();
+            if (state.dragSrcIndex !== null && state.dragSrcIndex !== pos) {
+              const moved = order.splice(state.dragSrcIndex, 1)[0];
+              order.splice(pos, 0, moved);
+              state.dragSrcIndex = null;
+              renderQuestion();
+            }
+          });
+        }
+        list.appendChild(item);
+      });
+
+      el.qInteractive.appendChild(list);
+      updateCheckButtonState(q);
+    }
+
+    /* ==========================================================================
+       FINISH QUIZ & RESULTS SCREEN
+       ========================================================================== */
+    function finishQuiz() {
+      stopTimer();
+      const total = state.activeQuestions.length;
+      let correctCount = 0;
+      const byType = {};
+      const wrongQuestions = [];
+
+      state.activeQuestions.forEach(q => {
+        const ok = evaluateQuestion(q, state.answers[q.id]);
+        if (ok) correctCount++;
+        else wrongQuestions.push(q);
+
+        if (!byType[q.type]) byType[q.type] = { ok: 0, total: 0 };
+        byType[q.type].total++;
+        if (ok) byType[q.type].ok++;
+      });
+
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      el.resPercent.textContent = `${percent} %`;
+      el.resGrade.textContent = getIHKGrade(percent);
+      el.resSummary.textContent = `Du hast ${correctCount} von ${total} Aufgaben fehlerfrei gelöst.`;
+
+      // Aufschlüsselung nach Fragetyp
+      el.resBreakdown.innerHTML = "";
+      Object.entries(byType).forEach(([type, stats]) => {
+        const div = document.createElement("div");
+        div.className = "breakdown-item";
+        div.innerHTML = `<span>${type}</span><strong>${stats.ok} / ${stats.total}</strong>`;
+        el.resBreakdown.appendChild(div);
+      });
+
+      // Wiederholungs-Button
+      if (wrongQuestions.length > 0) {
+        el.btnRetryWrong.classList.remove("hidden");
+        el.btnRetryWrong.onclick = () => startQuiz(wrongQuestions);
+      } else {
+        el.btnRetryWrong.classList.add("hidden");
+      }
+
+      // Detaillierte Musterlösungen
+      el.resReviewList.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const ok = evaluateQuestion(q, state.answers[q.id]);
+        const item = document.createElement("div");
+        item.className = `review-item ${ok ? "is-correct" : "is-wrong"}`;
+        item.innerHTML = `
+          <div class="question-meta" style="margin-bottom: 6px;">
+            <span class="badge ${ok ? "badge-easy" : "badge-hard"}">${ok ? "✓ Richtig" : "✕ Falsch"}</span>
+            <span class="badge badge-accent">${q.type}</span>
+            <span class="badge ${getDiffBadgeClass(q.difficulty)}">${q.difficulty}</span>
+          </div>
+          <h3 style="margin-bottom: 6px;">${idx + 1}. ${q.title}</h3>
+          <p class="feedback-body"><strong>Musterlösung &amp; Paragrafen:</strong> ${q.explanation}</p>
+        `;
+        el.resReviewList.appendChild(item);
+      });
+
+      showScreen("result");
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    el.btnTheme.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      el.btnTheme.textContent = isDark ? "🌙 Dunkel" : "☀️ Hell";
+    });
+
+    el.btnHome.addEventListener("click", () => {
+      stopTimer();
+      showScreen("start");
+    });
+
+    [el.modeTraining, el.modeExam].forEach(card => {
+      card.addEventListener("click", () => {
+        state.mode = card.dataset.mode;
+        el.modeTraining.classList.toggle("selected", state.mode === "training");
+        el.modeExam.classList.toggle("selected", state.mode === "exam");
+      });
+    });
+
+    el.btnStart.addEventListener("click", () => startQuiz());
+    el.btnRestart.addEventListener("click", () => startQuiz());
+
+    el.btnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    el.btnCheck.addEventListener("click", () => {
+      const q = state.activeQuestions[state.currentIndex];
+      state.checked[q.id] = true;
+      renderQuestion();
+    });
+
+    el.btnNext.addEventListener("click", () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+  </script>
+</body>
+</html>
